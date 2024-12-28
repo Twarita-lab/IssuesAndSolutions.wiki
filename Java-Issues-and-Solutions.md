@@ -6,3 +6,7 @@
 > For AutoIT Script, after writing the script you need to save it as default. This saves it as .au3 file.
 Then you need to Right Click on the File and Compile it as x86 or x64 depending upon the installation option selected for AutoIT. 
 If you don't compile and just save the file as .exe then the above error will occur
+
+# Constructor
+1. The constructor ConstructorDemo() is undefined
+You created a parameterized constructor for the class and are now trying to call the class without a parameter.
