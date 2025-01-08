@@ -1,6 +1,6 @@
 # AutoIT
 1. java.io.IOException: CreateProcess error=5, Access is denied:
-> Check if you have provided correct .exe file path with Filename and extension for Runtime.getRuntime().exec("filePath") command
+> Check if you have provided the correct .exe file path with Filename and extension for Runtime.getRuntime().exec("filePath") command
 
 2. CreateProcess error=216, This version of %1 is not compatible with the version of Windows you're running. Check your computer's system information and then contact the software publisher
 > For AutoIT Script, after writing the script you need to save it as default. This saves it as .au3 file.
@@ -9,8 +9,8 @@ If you don't compile and just save the file as .exe then the above error will oc
 
 # Constructor
 1. The constructor ConstructorDemo() is undefined
-You created a parameterized constructor for the class and are now trying to call the class without a parameter.
+> You created a parameterized constructor for the class and are now trying to call the class without a parameter.
 
 # Regex
 1. Exception in thread "main" java.util.regex.PatternSyntaxException: Unclosed group near index 1
->As brackets () are used in Regex, if your pattern needs "(" as a character; you need to either put it as "//(" or "[(]". Otherwise this error comes.
+>As brackets () are used in Regex, if your pattern needs "(" as a character; you need to either put it as "//(" or "[(]". Otherwise, this error comes.
