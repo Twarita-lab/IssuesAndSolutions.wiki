@@ -15,29 +15,29 @@
 	100% abstraction is possible with Interface.
 	
 3. Can you give some example for Interface.
-> WebDriver is our most commonly used Interface in Selenium. 
+>  WebDriver is our most commonly used Interface in Selenium. 
 ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver, RemoteWebDriver, SafariDriver implements the WebDriver Interface and the commonly used Methods of WebDriver interface are get(), getCurrentUrl(), findEleemnet(), findElements(), close(), getPageSource(), getTitle(), getWindowHandle(), getWindowHandles(), manage(), navigate(), quit(), switchTo().
-> ITestListerner is an Interface of TestNG. The Listener class we create in our Framework implements the ITestListener interface and the abstract methods of ITestNGListener onTestStart(ITestResult result),  onTestFailure(ITestResult result), onTestSkipped(ITestResult result), onTestSuccess(ITestResult result), onTestFailedButWithinSuccessPercentage(ITestResult result), onTestFailedWithTimeout(ITestResult result), onStart(ITestContext context), onFinish(ITestContext context).
+>  ITestListerner is an Interface of TestNG. The Listener class we create in our Framework implements the ITestListener interface and the abstract methods of ITestNGListener onTestStart(ITestResult result),  onTestFailure(ITestResult result), onTestSkipped(ITestResult result), onTestSuccess(ITestResult result), onTestFailedButWithinSuccessPercentage(ITestResult result), onTestFailedWithTimeout(ITestResult result), onStart(ITestContext context), onFinish(ITestContext context).
 
 4. Write code for declaring driver object.
 > System.setProperty(“webdriver.chrome.driver”, “path/to/chromedriver”); //was required till Selenium 3
  WebDriver driver = new ChromeDriver();
  
-> the above is applicable for all other type of drivers, just change the Driver class name as per browser.
+> The above is applicable for all other type of drivers, just change the Driver class name as per browser.
  
  5. WebDriver & ChromeDriver are class or Interface?
  > WebDriver is an Interface; though ChromeDriver is a class.
  
  6. Do you know Implicit and Explicit Wait? Tell me the difference. (repeated in Cognizant)
  >  Yes.
- > Implicit wait is applied globally, while explicit wait is applied to specific elements or conditions
- > When implicit wait times out, it throws a "NoSuchElementException". When explicit wait times out, it throws a "TimeoutException".
- > Implicit wait syntax:
- 	driver.manage().timeOuts().implicitlyWait(Duration.ofMillis(500)); //asked in Cognizant
- > Explicit wait syntax:
- 	Wait<WebDriver> explicitWait = new WebDriverWait(driver, Duration.ofSeconds(2));
- 	explicitWait.until(ExpectedConditions.visibilityOfElement(element)); //asked in Cognizant
- 	explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By element)); //asked in Cognizant
+ >  Implicit wait is applied globally, while explicit wait is applied to specific elements or conditions
+ >  When implicit wait times out, it throws a "NoSuchElementException". When explicit wait times out, it throws a "TimeoutException".
+ >  Implicit wait syntax:
+ 		driver.manage().timeOuts().implicitlyWait(Duration.ofMillis(500)); //asked in Cognizant
+ >  Explicit wait syntax:
+ 		Wait<WebDriver> explicitWait = new WebDriverWait(driver, Duration.ofSeconds(2));
+ 		explicitWait.until(ExpectedConditions.visibilityOfElement(element)); //asked in Cognizant
+ 		explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By element)); //asked in Cognizant
  	
  7. Do you know about Fluent Wait? 
  
