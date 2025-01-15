@@ -113,7 +113,8 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 </table>
 </container>
 
-> WebElement table = driver.findElement(By.cssSelector("table[role='table']"));
+> 		
+		WebElement table = driver.findElement(By.cssSelector("table[role='table']"));
 		List<WebElement> tableRows = table.findElements(By.cssSelector(" tr"));
 		List<WebElement> tableHeaders = tableRows.get(0).findElements(By.cssSelector(" th"));
 
