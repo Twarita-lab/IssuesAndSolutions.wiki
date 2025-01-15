@@ -113,27 +113,26 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 </table>
 </container>
 
-> WebElement table = driver.finElements(By.cssSelector('div#container table.dataTable'));
+> WebElement table = driver.findElement(By.cssSelector("table[role='table']"));
+		List<WebElement> tableRows = table.findElements(By.cssSelector(" tr"));
+		List<WebElement> tableHeaders = tableRows.get(0).findElements(By.cssSelector(" th"));
 
-List<WebElement> tableRows = table.finElements(By.cssSelector(' tr'));
+		int colNo = tableHeaders.size();
+		ArrayList<String> columnHeader = new ArrayList<>();
 
-WebElement tableHeaders = tableRows.get(0).finElements(By.cssSelector(' th'));
+		for (int i = 0; i < colNo; i++) {
+			columnHeader.add(tableHeaders.get(i).getText());
+		}
 
-int colNo = tableHeaders.size();
-ArrayList<String> columnHeader = new ArrayList<>();
+		for (int i = 1; i < tableRows.size(); i++) {
+			List<WebElement> tableCol = tableRows.get(i).findElements(By.cssSelector(" td"));
+			System.out.println("Data of row no " + i + " is - ");
+			for (int j = 0; j < colNo; j++) {
+				System.out.println("Value of " + columnHeader.get(j) + " is " + tableCol.get(j).getText());
+			}
 
-for(int i=0; i<colNo; i++){
-	columnHeader.add(tableHeaders.get(i).getText());
-} 
-
-for(int i=1; i<tableRows.size(); i++){
-	List<WebElement> tableCol = tableRows.get(i).finElements(By.cssSelector(' td'));
-	System.out.println("Data of row no "+i+" is - ");
-	for(int j=0; j<colNo; j++){
-		System.out.println("Value of "+columnHeader.get(j)+" is "+ tableCol.get(j).getText());
-}
-
-}
+		}
+		
 
 
 13. Which Domains you have worked on?
