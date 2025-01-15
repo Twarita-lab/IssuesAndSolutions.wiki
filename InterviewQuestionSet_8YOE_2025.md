@@ -6,9 +6,9 @@
      
 > Similarly, during Sprint Review call after seeing the working functionality if client feels some changes are needed to make it better; they can give the story right away and we can start the development in next sprint only. In this fast changing world, it's very helpful from business perspective.
 
-> Another thing is, with Waterfall testing comes at very end in a big bang approach, after evrything is developed. So, fixing any issue is tough from budget perspective. I remember my first project. There a lots of bugs were coming in our pre-SIT.Actually we were hired to cope up with the issue fixes and regressions. Almost every other weekend we were called to do Regression. My seniors were tenst that the delivery is getting delayed and imagine how much extra client had to pay for all the weekends we worked.
+> Another thing is, with Waterfall testing comes at very end in a big bang approach, after everything is developed. So, fixing any issue is tough from budget perspective. I remember my first project. There a lots of bugs were coming in our pre-SIT.Actually we were hired to cope up with the issue fixes and regressions. Almost every other weekend we were called to do Regression. My seniors were tensed that the delivery is getting delayed and imagine how much extra client had to pay for all the weekends we worked.
 
->  From my personal openion, I am very satisfied that we shifter to Agile. Specially if you are part of a SAFE Agile team, the whole business idea is way clear to everyone in the team. When I know the business, it's fun to work.
+>  From my personal opinion, I am very satisfied that we shifter to Agile. Specially if you are part of a SAFE Agile team, the whole business idea is way clear to everyone in the team. When I know the business, it's fun to work.
 
 2. What us Interface?
 > These are class with abstract methods for defining rules. The methods and variables must be public as Interface is meant to be implemented by other classes. The class can implement multiple Interfaces and add method bodies.
@@ -27,24 +27,116 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 > The above is applicable for all other type of drivers, just change the Driver class name as per browser.
  
  5. WebDriver & ChromeDriver are class or Interface?
- > WebDriver is an Interface; though ChromeDriver is a class.
+> WebDriver is an Interface; though ChromeDriver is a class.
  
- 6. Do you know Implicit and Explicit Wait? Tell me the difference. (repeated in Cognizant)
- >  Yes.
+6. Do you know Implicit and Explicit Wait? Tell me the difference. (repeated in Cognizant)
+>  Yes.
 
- >  Implicit wait is applied globally, while explicit wait is applied to specific elements or conditions
+>  Implicit wait is applied globally, while explicit wait is applied to specific elements or conditions
 
- >  When implicit wait times out, it throws a "NoSuchElementException". When explicit wait times out, it throws a "TimeoutException".
+>  When implicit wait times out, it throws a "NoSuchElementException". When explicit wait times out, it throws a "TimeoutException".
 
- >  Implicit wait syntax:
+>  Implicit wait syntax:
  		driver.manage().timeOuts().implicitlyWait(Duration.ofMillis(500)); //asked in Cognizant
 
- >  Explicit wait syntax:
+>  Explicit wait syntax:
  		Wait<WebDriver> explicitWait = new WebDriverWait(driver, Duration.ofSeconds(2));
  		explicitWait.until(ExpectedConditions.visibilityOfElement(element)); //asked in Cognizant
  		explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By element)); //asked in Cognizant
  	
- 7. Do you know about Fluent Wait? 
+7. Do you know about Fluent Wait? 
  
- >
- 	
+> Yes. It's a type of Explicit wait only.
+ 
+> With Fluent wait we need to create customized method for each type of conditions after declaring fluent wait object.
+ 
+> If there are 2 massages coming one after another with same HTML properties & we need 2nd message; then Fluent wait can be used.
+ Though. if implicit wait and Explicit wait are used together; then the element will be searched until Explicit wait time with interval of Implicit wait time. So, same thing can be achieved.
+ 
+> Wait<WebDriver> fluentWait = new FluentWait<WebDriver>(Driver).withTimeout(Duration.ofSeconda(2).pollingEvery(Duration.ofMillis(500).ignoring(NoSuchElementException.clss);
+ 
+ 		WebElement element = fluentWait.until(new Function<WebDriver, WebElement>() {
+			public WebElement methodName(WebDriver driver) {
+				return driver.findElement(By locator);
+			}
+		});
+
+8. xpath with axes - Hotels xpath of MMT home ribbon, but start from div "chHeaderContainer" i.e. div of whole ribbon
+
+> CSS: div.chHeaderContainer li:nth-child(2)
+
+> XPath with axes: //div[@class='chHeaderContainer']//child::li[2] or
+					//div[@class='chHeaderContainer']//descendant::li[2]
+					
+> Simple XPath: //div[@class='chHeaderContainer']//li[2]
+
+> Reference: https://www.w3schools.com/xml/xpath_axes.asp
+
+9. What is the latest Framework you have worked on?  //asked in Cognizant. Defining any
+
+> TestNG framework with Cucumber wrapper
+
+> Cucumber framework
+
+10. Structure of Cucumber Framework. 
+> 
+
+11. What is Scenario and Scenario outline?  //asked in Cognizant
+> Scenario is a single test, 
+
+> Scenario outline is a template that allows you to run the same scenario multiple times with different data using "Examples" keyword.
+
+12. Scroll through WebTable.
+<div id="container" class="container">
+<table class= "dataTable">
+<tr>
+ <th>First Name</th>
+ <th>Last Name</th>
+ <th>Age</th>
+</tr>
+<tr>
+ <td>Jill</td>
+ <td>Ann</td>
+ <td>24</td>
+</tr>
+<tr>
+ <td>Eve</td>
+ <td>Anderson</td>
+ <td>34</td>
+</tr>
+<tr>
+ <td>James</td>
+ <td>Levis</td>
+ <td>28</td>
+</tr>
+ 
+</table>
+</container>
+
+> WebElement table = driver.finElements(By.cssSelector('div#container table.dataTable'));
+
+List<WebElement> tableRows = table.finElements(By.cssSelector(' tr'));
+
+WebElement tableHeaders = tableRows.get(0).finElements(By.cssSelector(' th'));
+
+int colNo = tableHeaders.size();
+ArrayList<String> columnHeader = new ArrayList<>();
+
+for(int i=0; i<colNo; i++){
+	columnHeader.add(tableHeaders.get(i).getText());
+} 
+
+for(int i=1; i<tableRows.size(); i++){
+	List<WebElement> tableCol = tableRows.get(i).finElements(By.cssSelector(' td'));
+	System.out.println("Data of row no "+i+" is - ");
+	for(int j=0; j<colNo; j++){
+		System.out.println("Value of "+columnHeader.get(j)+" is "+ tableCol.get(j).getText());
+}
+
+}
+
+
+13. Which Domains you have worked on?
+> Airlines and Banking
+
+ 
