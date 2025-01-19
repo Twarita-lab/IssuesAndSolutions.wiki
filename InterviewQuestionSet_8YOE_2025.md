@@ -140,3 +140,255 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 > Airlines and Banking
 
  
+# Infosys_TechnoManagerial_Round 2
+
+1. Give a quick brief about yourself.
+
+2. What is your years of experience?
+> 8+ years
+
+3. In that, how many years of experience you have in Automation?
+> For Selenium + Java it's around 2 - 3 years and for TOSCA it's around a year. So, in total it's 3 - 4 years. 
+
+4. What kind of Framework you have developed?
+> Selenium with Cucumber.
+
+5. In your Regression suite, typically how many test cases do you have? Thinking about the projects you have worked till now.
+> The number of test cases in a regression suite can vary depending on the project, but it's common to have a few hundred or thousand test cases.
+For Example in my current project it is around 1000 & there was small project / feature I worked on, that had around 30 case.
+
+6. Typically in your production Release how many test cases do you execute as part of your Regression suite?
+> So, if it's a planned release and we have time we will execute the full suite. But, if it's a hot fix we may execute a Smoke test only.
+Also, during the release we perform sanity only.
+
+7. So, the Automated Regression you are doing currently is it going to happen manually or there is a CICD pipeline?
+> As of now, it'll be manual. Though, the ultimate vision is to integrate with CICD.
+
+8. Have you done any execution or created any pipeline in CICD tool?
+> Yes for my personal projects I have done, though I am yet to implement it in real time project.
+
+9. If any failure happens or you need to see a log. How you do it in Jenkins? Any feature available?
+>  When Jenkins is started from a command line with java -jar jenkins.war, the log file will be written to the JENKINS_HOME directory. If no value is assigned to the JENKINS_HOME environment variable, the log file will be written to the .jenkins/log directory.
+
+> 
+
+10. Do you know how to generate Automated report after execution of Jenkins?
+> On a high level, 1st decide which type of report you want. Based on that install that plug-in inside Jenkins. Now in the Build section come to Post-build action, select to publish the desired kind of report. Fill all the necessary details and save. Next time when your job will run the desired report will be available.
+
+11. So, TOSCA you are currently using for API testing right?
+> Yes
+
+12. What is the structure of the TOSCA framework?
+> TOSCA is a module-based framework.
+
+> 1st I have kept 1 Library folder with TOSCA x-scan module, 1 reference structure. Basically, anything that can be used across all projects.
+
+> For us, we have 3 main Business towers – 
+			So, for each Business Tower, I have created separate Component folders.
+
+> Under each Component folder, 
+
+> I again have separate Reusable Library that contains reusable Modules, Test Steps, Recovery scenarios etc specific for that Tower.
+
+> Then for each project we have separate component folder. For each project.
+a.	Requirements Section -> 
+i.	Requirement Folder for parent functionalities
+1.	Requirement Set for individual functionalities
+a.	Requirements for individual Features with Weightage
+b.	Next for all technical information, we have 
+i.	Modules Section -> 
+1.	Module Folder for individual Features ->
+a.	Request with Attributes
+b.	Response with Attributes
+c.	Next for adding business information, we have 
+i.	Test Case Section -> 
+1.	Approved, 
+2.	Ready for Approval, 
+a.	Tester A
+b.	Tester B
+3.	In_Work
+a.	Tester A
+b.	Tester B
+i.	Test Case1 / Template
+1.	Request Test Step
+2.	Response Test Step
+ii.	TemplateInstance
+1.	All test cases 
+d.	Test Sheet Section -> 
+i.	Test Sheet for individual Features ->
+1.	Instances as Test Cases & 
+2.	Attributes with separate values as instances
+e.	Execution List ->
+i.	Smoke List with only positive case for each feature
+ii.	Regression List with all cases
+iii.	Development List
+1.	Tester A
+2.	Tester B
+f.	Reports – Can be customized. As of now we have not customized it.
+
+Reusable Libraries will be used under Module or Test case as and when required.
+Test Case connected with Modules, Test Sheet and Execution Section for completing the framework.
+Template Instance connects with Requirements & Execution List connects with Requirement set to give overall health Analysis.
+
+13. You have written you have used AWS. So, have you used any AWS services to store test data
+> I have used AWS RDS for database testing, Cloudwatch for logs validation & SQS for checking lambda functionality. For storing anything, I haven't used AWS. Though Amazon Simple Storage Service (Amazon S3) is an AWS service that can be used to store test data. It's an object storage service that's designed to store and retrieve large amounts of data quickly and efficiently. 
+
+14. You have 1 repo. Then let's say you have written 1 test script for a new user story. You will merger your code to master. What will be the process. Does everyone has access to master branch?
+> 
+
+15. Have you approved any merge request? Who was doing that earlier?
+> 
+
+16. As per your resume, you have "Collaborated closely with developers and product owners to understand requirements, identify test scenarios, and provide feedback on user stories resulting in a 10% cost reduction." How you achieved 10% cost reduction?
+> 
+
+17. In your resume you have written "Managed small teams by mentoring peers and encouraging open communications resulting in a 40% improvement in effective task closure timeline." How you have measured that 40%. Would you say if the work was taking 10 days earlier, now it's done within 6 days?
+
+> 
+
+18. Have you participated in defect triage meetings? What is your role there?
+
+>
+
+19. Do you know what is the life cycle of a change request from tester's perspective? 
+
+> Yes it's my favourite. It happened quite a few times that I have raised observation / clarification request / suggestion & that came back as CR. So, once I raise the ticket, the PO or BA takes it up with the client. If the client approves, it comes back as a new story. The developer add the change on top of last code. We test the main functionality and a Regression around that change also. Then it gets promoted to UAT or production.  
+
+20. Do you know what is Extreme programming?
+
+> Extreme Programming (XP) is an agile software development framework that aims to produce higher quality software and higher quality of life for the development team. XP is the most specific of the agile frameworks regarding appropriate engineering practices for software development.
+
+> https://www.agilealliance.org/glossary/xp/#:~:text=Extreme%20Programming%20(XP)%20is%20an,engineering%20practices%20for%20software%20development.
+
+21. Do you know the difference between MSA and SOW?
+
+> MSA stands for Master Service Agreement, and SOW stands for Statement of Work. These are two common contracts used in business to establish the terms and conditions of a relationship between parties. 
+
+> Master Service Agreement (MSA)
+		A broad, overarching contract that sets the general terms and conditions for a business relationship 
+		Covers multiple projects or transactions 
+		Establishes conditions and terms that are common to all future hires and transactions 
+
+>Statement of Work (SOW) 
+		A detailed document that outlines the tasks, deliverables, and timelines for a specific project
+		A legally binding document between a company and an external worker
+		Helps keep everyone involved on the same page about project expectations
+		
+> MSAs and SOWs are often used in the tech sector. They can help streamline processes, reduce misunderstandings, and mitigate risks
+
+
+22. What is Queue is Java?
+
+> A queue is an object that represents a data structure designed to have the element inserted at the end of the queue, and the element removed from the beginning of the queue.
+
+>  A queue is an object that represents a data structure designed to have the element inserted at the end of the queue, and the element removed from the beginning of the queue.
+
+> Java.Util.Queue contains multiple elements before the process. The order of elements of the queue in Java is FIFO (first-in-first-out). It provides additional operations such as insertion, inspection, and deletion.
+
+> Can be implemented with Java.util.LinkedList, Java.util.PriorityQueue
+
+23. Logic for how to check if String 2 is available in String 1?
+
+> Can be checked using contains() and indexOf().
+
+> To check if String1 is present in String2 using contains(), String2.contains(String1);
+
+> To check if String1 is present in String2 using indexOf(), String2.indexOf(String1). 
+		If it returns "-1"; then String1 is not present in string2. 
+		& if returns some other index, that's the starting position where String2 is present in String1.
+		
+24. Have you done mobile testing as well? Was it mainly Manual or any automation was involved?
+> Yes I did android and iOs mobile app testing manually.
+
+25. Method in Selenium to identify an object and select an option from a dropdown by using an index value.
+> ObjectLocator.selectByIndex();
+
+# Cognizant_Technical_Round 1
+1. You were in Cognizant and again you are coming back?
+> Yes because I found out Cognizant's work culture matches more with my personal values. Also, I feel with the knowledge that I have gained in the last few years, I can cotribute more to it's growth. & i am genuinly interested to be part of Cognizant's growth.
+
+2. Tell me something about yourself that's not present in the Resume.
+> I am learning RestAssured now & if I have given responsibility of certain task that I understand why it's important from business perspective, I will give my personal time also to accomplish that task. This is bad for my close people, but when I achieve that I find a great satisfaction. Then I give proper time to my family after office or take them on vacation, they start loving me again.
+
+3. Tell me the structure of your framework. tell from src/test/java in that manner.
+>
+
+4. What is there in the Runner file?
+> Runner file contains the Java test framework information JUnit or TestNG.
+Feature & stepDefinition files location, Tags (if required), type of report as plugin.
+
+5. Why you took Extent report? BDD has it's own report right?
+> The report looks much cleaner with all the graphs and customizable details.
+
+6. How you implemented Extent Report in Runner?
+> 1st added cucumber-extentreport and extentreports as Dependencies. 
+		Then created 1 extent-config.xml file for adding all customizable details like report theme, name etc.
+		Next added reportConfigPath in configuration.propertied file.
+		Then modified runner files as -
+			
+			@CucumberOptions( plugin = { "com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/report.html"})
+			
+			public class TestRunner {
+					@AfterClass
+						public static void writeExtentReport() {
+								Reporter.loadXMLConfig(new File(FileReaderManager.getInstance().getConfigReader().getReportConfigPath()));
+	}
+}
+
+7. Now in Hooks file there is Before and After methods as well?
+> yes
+
+8. Why you were taking screenshots for Failed cases only. Why not for Passed cases as well?
+>  In software testing, the primary reason for taking screenshots only for failed test cases is that they provide the most valuable information for debugging and understanding the issue at hand; a screenshot of a successful test usually doesn't offer much insight into how the application is functioning correctly, while a screenshot of a failed test visually captures the unexpected state of the application, making it easier to identify the problem area. 
+
+> Key points to consider:
+
+> Efficiency:
+		Capturing screenshots for every test case, regardless of the outcome, can generate a large volume of unnecessary images, cluttering the test report and making it harder to pinpoint the root cause of failures. 
+
+> Focus on troubleshooting:
+	When a test fails, the visual representation of the application state through a screenshot is crucial for developers to quickly understand what went wrong and how to fix it. 
+
+> Reporting clarity:
+	By only including screenshots for failed cases, the test report becomes more focused on areas needing attention, making it easier for stakeholders to interpret the results. 
+
+> However, there might be situations where capturing screenshots for passed cases could be beneficial:
+
+> Documenting edge cases:
+	If a test case is particularly complex or covers a critical edge scenario, a screenshot of a successful run can serve as documentation for future reference.
+
+> Visual validation:
+	In cases where visual appearance is crucial (e.g., design testing), capturing screenshots for passed tests could be used to verify the layout and elements are as expected.
+	
+9. If you take screenshot for both pass and fail, how would you do that?
+> Include the same takeScreenhsots() method in on onTestFinish() Listener for TestNG or @After hook for Cucumber.
+
+10. How would you take information about the test?
+> If using TestNG listener, we can take from ITestResult result.
+
+11. How would you create Feature file?
+>  Create file with .feature extension. 
+		Then add Feature description with "Feature" tag.
+		If some lines are expected to be repeated for all scenarios of the Feature, add that with "Background" keyword.
+		Then Add "Scenario" and "Scenario Outline" for all the scenarios with proper "Given", "When", "Then" and "Examples". 
+		
+12. How do we provide difference data data from feature file?
+> Under "Examples:"  keyword with | operators. 
+
+> Scenario Outline:
+	 When I login with username <usernameTestData> and password <passwordTestData>
+   
+   Examples:
+   	| usernameTestData | passwordTestData  |
+   	| Testusername1		   |  testpwd1         |			
+   	| Testusername2 	   |  testpwd2         |	
+   	
+> Then in the stepDefinition file,
+		@Given("^I login with username (.+) and password (.+)$")
+	public void i_login_with_username_and_password(String username, String password) {
+						login(username, password);
+
+	}
+
+13. 
+				
