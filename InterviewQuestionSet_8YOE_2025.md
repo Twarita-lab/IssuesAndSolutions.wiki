@@ -248,7 +248,7 @@ Template Instance connects with Requirements & Execution List connects with Requ
 
 18. Have you participated in defect triage meetings? What is your role there?
 
->
+> Yes! So as of now, my role include scheduling the meeting and lead the discussion by going through all the defects highlighting how to reproduce them, what impact does it have, what might be the solution etc. Then send everyone MOM and follow with others about the resoutions.
 
 19. Do you know what is the life cycle of a change request from tester's perspective? 
 
@@ -390,5 +390,52 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 
 	}
 
-13. 
+13. How you are declaring webElements in pageObject file?
+
+> Mainly using pageFactory and FindBy
+	@FindBy(locatorType = "<locator>") WebElement webElementName;
+	
+	In this way, the PageFactory.initElements(driver, this); inside constructor helps to get the driver information.
+	
+> Also, if some method needs By element only 
+	By webElementByName = By.locatorType("<locator>");
+	
+14. Rate yourself in java on a scale of 1-10, 10 being the highest.
+> I would go with 5 cause I can write small programs, understand given code, knows about collections framework etc; though for some complex scenarios need to check google.
+
+15. Do you know about Collections framework?
+>  Yes, The Collections Framework is a unified architecture (interface) for storing and manipulating groups of objects in Java.
+
+> Majorly it's devided into 3 parts / interfaces - List, Set, Queue.
+
+16. Where we use List and where we use Set in Selenium?
+> List we use for findElements i.e., handling multiplewebElement with single locator.
+
+> Set we use for windowHandles i.e., handling multiple windows or tabs of same driver.
+
+17. WindowHandles and WindowHandle - what is the return type of tese 2?
+
+> WindowHandles return type s Set<String>
+
+> WindowHandle return type s String
+
+18. Write a code to switch to new window only if the next window is not the parent window.
+
+> 
+	String parentWindow = driver.getWindowHandle();
+		
+	Set<String> windows = driver.getWindowHandles();
+	Iterator<String> it = windows.iterator();
+		
+		while(it.hasNext()) {
+			String windowHandle = it.next();
+			if(!windowHandle.equals(parentWindow)) {
+				driver.switchTo().window(windowHandle);
+			}
+		}
+		
+19. 
+
+	
+	
 				
