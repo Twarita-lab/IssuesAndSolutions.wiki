@@ -233,10 +233,10 @@ Template Instance connects with Requirements & Execution List connects with Requ
 13. You have written you have used AWS. So, have you used any AWS services to store test data
 > I have used AWS RDS for database testing, Cloudwatch for logs validation & SQS for checking lambda functionality. For storing anything, I haven't used AWS. Though Amazon Simple Storage Service (Amazon S3) is an AWS service that can be used to store test data. It's an object storage service that's designed to store and retrieve large amounts of data quickly and efficiently. 
 
-14. You have 1 repo. Then let's say you have written 1 test script for a new user story. You will merger your code to master. What will be the process. Does everyone has access to master branch?
+14. You have 1 repo. Then let's say you have written 1 test script for a new user story. You will merger your code to master. What will be the process. Does everyone has access to master branch? // Similar asked in Cognizant
 > 
 
-15. Have you approved any merge request? Who was doing that earlier?
+15. Have you approved any merge request? Who was doing that earlier? // Similar asked in Cognizant
 > 
 
 16. As per your resume, you have "Collaborated closely with developers and product owners to understand requirements, identify test scenarios, and provide feedback on user stories resulting in a 10% cost reduction." How you achieved 10% cost reduction?
@@ -434,8 +434,170 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 			}
 		}
 		
-19. 
+19. What is the difference between GetWindowHandle and GetWindowHandles?
 
+> the getWindowHandle() method returns the handle of the current window, 
+
+> while getWindowHandles() returns the handles of all open windows.
+
+20. Difference between HashMap and HashTable?
+
+>  HashMap:
+		Not synchronized by default, so it's not thread-safe. 
+		This makes it faster and better for single-threaded or read-only scenarios.
+		Allows one null key and multiple null values.
+		Use when you need faster performance, have memory constraints, or don't require the keys to be stored in sorted order.
+
+>  Hashtable
+		Synchronized by default, so all its methods are thread-safe. 
+		This makes it slower and less performant, especially in scenarios with high concurrent access.
+		Does not allow keys or values to be set to null.		 
+		Use when you need thread safety, like in multithreaded implementations. 
+
+> ConcurrentHashMap: A good substitute for Hashtable when multithreading is required.
+
+21. Except List, Set, Map what are there is Collections Framework?
+
+>  Map doesn't come under Collections framework.
+
+> Except List, Set, Queue also comes under Collections class.
+
+22. Under List what are the other things?
+
+> ArrayList, LinkedList and Vector
+
+23. Write a code to reverse a String.
+
+>  
+	String str = "Abcdef";
+		char[] strChar = str.toCharArray();
+		String reveresed_str = "";
+		
+		for(int i=str.length(); i>0; i--) {
+			reveresed_str=reveresed_str+strChar[i-1];
+		}
+		
+		System.out.println("Reverse of "+str+ " is "+reveresed_str);
+	}
 	
+24. Write a code to find Prime numbers from 1 to 100?
+
+> 
+	ArrayList<Integer> primeNumbers = new ArrayList<Integer>();
+
+		for(int i=1; i<=100; i++) {
+			int count=0;
+			for(int j=1; j<i; j++) {
+				if(i%j==0) count++;
+			}
+			
+			if(count<2) primeNumbers.add(i);
+		}
+		
+		System.out.println("list of prime number is "+primeNumbers);
 	
-				
+25. From an Array with duplicates, write how many times each element is repeated. use Hashmap if possible.
+
+> 
+	
+
+		int[] duplicatesArray = { 1, 3, 5, 2, 1, 5, 8, 2, 1, 4, 0, 2, 6, 8, 9, 0 };
+
+		HashMap<Integer, Integer> countMap = new HashMap<Integer, Integer>();
+
+		for (int i = 0; i < duplicatesArray.length; i++) {
+			if (!countMap.containsKey(duplicatesArray[i])) {
+				int count = 0;
+				for (int j = i; j < duplicatesArray.length; j++) {
+					if (duplicatesArray[i] == duplicatesArray[j])
+						count++;
+				}
+				countMap.put(duplicatesArray[i], count);
+			}
+
+		}
+
+		System.out.println(countMap);
+	
+26. How you were using Bitbucket? I mean how you were pushing code to bitbucket?
+
+27. Were not you using merge request or different branches? 
+
+28. Have you used Jenkins in real life projects ?
+> No though I have done it for my personal projects.
+
+29. How to set up a Job in Jenkins? 
+> There are 3 main sections of Jenkins - "pre-requisite", "build" and "AfterTest". Neednto explain in this term properly.
+
+30. How you are creating Framework in TOSCA? Where does Selenium comes here.
+> Selenium projects can be moved to TOSCA for easier maintenance and speed up development. 
+
+> For us, it's development from scratch. Check Infosys qa for ans.
+
+31. How to handle Exceptions? Except try-catch and Throws what else?
+>  If we are using TestNG, we can 
+		> @Test(expectedExceptions = {exceptionclass.class, } or 
+		> use softAssertion 
+		> https://www.lambdatest.com/blog/exception-tests-in-testng/
+> In Java, we can use throw statement or use if-else block also except try-catch or throws
+
+32. Give some Examples of Java Exceptions?
+> NullPointerException, ArrayIndexOutOfBoundsException, IllegalStateException, ArithmeticException, IllegalArgumentException, FileNotFoundException
+
+33. Write xPath for selecting special fare radio button using typeOfPax text.
+>
+		String typeOfPaxForPromo = "Student";
+		WebElement promoRadioBtn = driver.findElement
+				(By.xpath("//div[text()='"+typeOfPaxForPromo+"']//ancestor::div[@class='fareCardItem ']//span[contains(@class,'Radio')]"));
+		
+34. Write xPath for selecting date from calendar based on integer date
+
+> 
+		String month="Jan";
+		int date = 22;
+		
+		WebElement dateTobeSelected = driver.findElement
+				(By.xpath("//div[contains(text(),'"+month+"')]/parent::div//following-sibling::div//p[text()='"+date+"']"));
+		
+35. What is Absolute and Relative xpath?
+> Absolute xpath starts from the parent node and is written with "/" at the begining.
+
+> Relative xpath starts from the anywhere and is written with "//" at the begining.
+
+36. What is Method Overloading and what is method overriding?
+> Method overloading is when multiple methods in a class have the same name but different parameters. 
+
+> Method overriding is when a child class defines a method with the same name and parameters as a method in its parent class.
+
+37. A child class defining a method with same name but different parameter - it's an example of method overloading or method overriding?
+
+> it's an example of method overloading.
+
+38. What will happen if a class is static?
+> If a class is declared as "static," it means you cannot create instances of that class; 
+
+> making there only one "instance" of the class accessible through the class name itself; 
+
+> this is often used for utility classes containing helper functions that don't need specific object state.
+
+39. What are the different Access modifiers and how they deffer?
+
+> private: Can be accessed within class only
+
+> default i.e. nothing specified: Can be accessed anywhere in the package.
+
+> Protected: Can be accessed anywhere in the package + Any child class outside of the package. 
+
+> public: Can be accessed from anywhere
+
+# Cognizant_TechoManagerial_Round 2
+
+1. Let's say, you have a credit card application with different pages. Now you need to Automate it.
+	The functionality is once you complete 1 page, then only you can move to other pages. Though the page headers are visible.
+	There is another functionality, that only if you select the Resident check box, a drop down containing the States will be 	visible.
+	1.1. you need to create the functionality from scratch. Help team to automate this. If you have any question you may ask.
+	
+	1.2. Can you use isEnabled() here for verifying if the other pages are inactive or not & if the dropdown is inactive or not ?
+	Let's say, there is some fu
+
+> 
