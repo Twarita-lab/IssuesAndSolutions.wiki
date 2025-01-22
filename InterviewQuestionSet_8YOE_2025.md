@@ -8,9 +8,9 @@
 
 > Another thing is, with Waterfall testing comes at very end in a big bang approach, after everything is developed. So, fixing any issue is tough from budget perspective. I remember my first project. There a lots of bugs were coming in our pre-SIT.Actually we were hired to cope up with the issue fixes and regressions. Almost every other weekend we were called to do Regression. My seniors were tensed that the delivery is getting delayed and imagine how much extra client had to pay for all the weekends we worked.
 
->  From my personal opinion, I am very satisfied that we shifter to Agile. Specially if you are part of a SAFE Agile team, the whole business idea is way clear to everyone in the team. When I know the business, it's fun to work.
+>  From my personal opinion, I am very satisfied that we shifted to Agile. Specially if you are part of a SAFE Agile team, the whole business idea is way clear to everyone in the team. When I know the business, it's fun to work.
 
-2. What us Interface?
+2. What is Interface?
 > These are class with abstract methods for defining rules. The methods and variables must be public as Interface is meant to be implemented by other classes. The class can implement multiple Interfaces and add method bodies.
 	100% abstraction is possible with Interface.
 	
@@ -37,12 +37,12 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 >  When implicit wait times out, it throws a "NoSuchElementException". When explicit wait times out, it throws a "TimeoutException".
 
 >  Implicit wait syntax:
- 		driver.manage().timeOuts().implicitlyWait(Duration.ofMillis(500)); //asked in Cognizant
+ 		driver.manage().timeOuts().implicitlyWait(Duration.ofMillis(500));
 
 >  Explicit wait syntax:
  		Wait<WebDriver> explicitWait = new WebDriverWait(driver, Duration.ofSeconds(2));
  		explicitWait.until(ExpectedConditions.visibilityOfElement(element)); //asked in Cognizant
- 		explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By element)); //asked in Cognizant
+ 		explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By locator)); //asked in Cognizant
  	
 7. Do you know about Fluent Wait? 
  
@@ -51,9 +51,9 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 > With Fluent wait we need to create customized method for each type of conditions after declaring fluent wait object.
  
 > If there are 2 massages coming one after another with same HTML properties & we need 2nd message; then Fluent wait can be used.
- Though. if implicit wait and Explicit wait are used together; then the element will be searched until Explicit wait time with interval of Implicit wait time. So, same thing can be achieved.
+ Though, as of Selenium 4, if implicit wait and Explicit wait are used together; then the element will be searched until Explicit wait time with interval of Implicit wait time. So, same thing can be achieved.
  
-> Wait<WebDriver> fluentWait = new FluentWait<WebDriver>(Driver).withTimeout(Duration.ofSeconda(2).pollingEvery(Duration.ofMillis(500).ignoring(NoSuchElementException.clss);
+> Wait<WebDriver> fluentWait = new FluentWait<WebDriver>(Driver).withTimeout(Duration.ofSeconds(2).pollingEvery(Duration.ofMillis(500).ignoring(NoSuchElementException.clss);
  
  		WebElement element = fluentWait.until(new Function<WebDriver, WebElement>() {
 			public WebElement methodName(WebDriver driver) {
@@ -65,7 +65,7 @@ ChromeDriver, ChromiumDriver, EdgeDriver, FirefoxDriver, InternetExplorerDriver,
 
 > CSS: div.chHeaderContainer li:nth-child(2)
 
-> XPath with axes: //div[@class='chHeaderContainer']//child::li[2] or
+> XPath with axes: 	//div[@class='chHeaderContainer']//child::li[2] or
 					//div[@class='chHeaderContainer']//descendant::li[2]
 					
 > Simple XPath: //div[@class='chHeaderContainer']//li[2]
@@ -192,38 +192,38 @@ Also, during the release we perform sanity only.
 
 > Then for each project we have separate component folder. For each project.
 a.	Requirements Section -> 
-i.	Requirement Folder for parent functionalities
-1.	Requirement Set for individual functionalities
-a.	Requirements for individual Features with Weightage
+		i.	Requirement Folder for parent functionalities
+				1.	Requirement Set for individual functionalities
+						a.	Requirements for individual Features with Weightage
 b.	Next for all technical information, we have 
-i.	Modules Section -> 
-1.	Module Folder for individual Features ->
-a.	Request with Attributes
-b.	Response with Attributes
+		i.	Modules Section -> 
+				1.	Module Folder for individual Features ->
+						a.	Request with Attributes
+						b.	Response with Attributes
 c.	Next for adding business information, we have 
-i.	Test Case Section -> 
-1.	Approved, 
-2.	Ready for Approval, 
-a.	Tester A
-b.	Tester B
-3.	In_Work
-a.	Tester A
-b.	Tester B
-i.	Test Case1 / Template
-1.	Request Test Step
-2.	Response Test Step
-ii.	TemplateInstance
-1.	All test cases 
+		i.	Test Case Section -> 
+				1.	Approved, 
+				2.	Ready for Approval, 
+						a.	Tester A
+						b.	Tester B
+				3.	In_Work
+						a.	Tester A
+						b.	Tester B
+								i.	Test Case-1 / Template
+									1.	Request Test Step
+									2.	Response Test Step
+								ii.	TemplateInstance
+									1.	All test cases 
 d.	Test Sheet Section -> 
-i.	Test Sheet for individual Features ->
-1.	Instances as Test Cases & 
-2.	Attributes with separate values as instances
+		i.	Test Sheet for individual Features ->
+				1.	Instances as Test Cases & 
+				2.	Attributes with separate values as instances
 e.	Execution List ->
-i.	Smoke List with only positive case for each feature
-ii.	Regression List with all cases
-iii.	Development List
-1.	Tester A
-2.	Tester B
+		i.	Smoke List with only positive case for each feature
+		ii.	Regression List with all cases
+		iii. Development List
+				1.	Tester A
+				2.	Tester B
 f.	Reports – Can be customized. As of now we have not customized it.
 
 Reusable Libraries will be used under Module or Test case as and when required.
@@ -248,11 +248,11 @@ Template Instance connects with Requirements & Execution List connects with Requ
 
 18. Have you participated in defect triage meetings? What is your role there?
 
-> Yes! So as of now, my role include scheduling the meeting and lead the discussion by going through all the defects highlighting how to reproduce them, what impact does it have, what might be the solution etc. Then send everyone MOM and follow with others about the resoutions.
+> Yes! So as of now, my role include scheduling the meeting and lead the discussion by going through all the defects highlighting how to reproduce them, what impact does it have, what might be the solution etc. Then send everyone MOM and follow with others about the resolutions.
 
 19. Do you know what is the life cycle of a change request from tester's perspective? 
 
-> Yes it's my favourite. It happened quite a few times that I have raised observation / clarification request / suggestion & that came back as CR. So, once I raise the ticket, the PO or BA takes it up with the client. If the client approves, it comes back as a new story. The developer add the change on top of last code. We test the main functionality and a Regression around that change also. Then it gets promoted to UAT or production.  
+> Yes it's my favorite. It happened quite a few times that I have raised observation / clarification request / suggestion & that came back as CR. So, once I raise the ticket, the PO or BA takes it up with the client. If the client approves, it comes back as a new story. The developer add the change on top of last code. We test the main functionality and a Regression around that change also. Then it gets promoted to UAT or production.  
 
 20. Do you know what is Extreme programming?
 
@@ -269,7 +269,7 @@ Template Instance connects with Requirements & Execution List connects with Requ
 		Covers multiple projects or transactions 
 		Establishes conditions and terms that are common to all future hires and transactions 
 
->Statement of Work (SOW) 
+> Statement of Work (SOW) 
 		A detailed document that outlines the tasks, deliverables, and timelines for a specific project
 		A legally binding document between a company and an external worker
 		Helps keep everyone involved on the same page about project expectations
@@ -281,7 +281,7 @@ Template Instance connects with Requirements & Execution List connects with Requ
 
 > A queue is an object that represents a data structure designed to have the element inserted at the end of the queue, and the element removed from the beginning of the queue.
 
->  A queue is an object that represents a data structure designed to have the element inserted at the end of the queue, and the element removed from the beginning of the queue.
+> It's part of Java Collections framework.
 
 > Java.Util.Queue contains multiple elements before the process. The order of elements of the queue in Java is FIFO (first-in-first-out). It provides additional operations such as insertion, inspection, and deletion.
 
@@ -304,11 +304,11 @@ Template Instance connects with Requirements & Execution List connects with Requ
 > ObjectLocator.selectByIndex();
 
 # Cognizant_Technical_Round 1
-1. You were in Cognizant and again you are coming back?
-> Yes because I found out Cognizant's work culture matches more with my personal values. Also, I feel with the knowledge that I have gained in the last few years, I can cotribute more to it's growth. & i am genuinly interested to be part of Cognizant's growth.
+1. You were in Cognizant and again you are coming back? // Asked in Managerial Also
+> Yes because I found out Cognizant's work culture matches more with my personal values. Also, I feel with the knowledge that I have gained in the last few years, I can contribute more to it's growth. & i am genuinely interested to be part of Cognizant's growth.
 
 2. Tell me something about yourself that's not present in the Resume.
-> I am learning RestAssured now & if I have given responsibility of certain task that I understand why it's important from business perspective, I will give my personal time also to accomplish that task. This is bad for my close people, but when I achieve that I find a great satisfaction. Then I give proper time to my family after office or take them on vacation, they start loving me again.
+> I am learning RestAssured now & if I have given responsibility of certain task that I understand the important from business perspective, I will give my personal time also to accomplish that task. This is bad for my close people, but when I achieve that I find a great satisfaction. Then I give proper time to my family after office or take them on vacation, they start loving me again.
 
 3. Tell me the structure of your framework. tell from src/test/java in that manner.
 >
@@ -372,14 +372,14 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 		If some lines are expected to be repeated for all scenarios of the Feature, add that with "Background" keyword.
 		Then Add "Scenario" and "Scenario Outline" for all the scenarios with proper "Given", "When", "Then" and "Examples". 
 		
-12. How do we provide difference data data from feature file?
-> Under "Examples:"  keyword with | operators. 
+12. How do we provide difference data from feature file?
+> Under "Examples:"  keyword with | (pipe) operators. 
 
 > Scenario Outline:
 	 When I login with username <usernameTestData> and password <passwordTestData>
    
    Examples:
-   	| usernameTestData | passwordTestData  |
+   	| usernameTestData 	   | passwordTestData  |
    	| Testusername1		   |  testpwd1         |			
    	| Testusername2 	   |  testpwd2         |	
    	
@@ -406,18 +406,18 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 15. Do you know about Collections framework?
 >  Yes, The Collections Framework is a unified architecture (interface) for storing and manipulating groups of objects in Java.
 
-> Majorly it's devided into 3 parts / interfaces - List, Set, Queue.
+> Majorly it's divided into 3 parts / interfaces - List, Set, Queue.
 
 16. Where we use List and where we use Set in Selenium?
 > List we use for findElements i.e., handling multiplewebElement with single locator.
 
 > Set we use for windowHandles i.e., handling multiple windows or tabs of same driver.
 
-17. WindowHandles and WindowHandle - what is the return type of tese 2?
+17. WindowHandles and WindowHandle - what is the return type of these 2?
 
-> WindowHandles return type s Set<String>
+> WindowHandles return type is Set<String>
 
-> WindowHandle return type s String
+> WindowHandle return type is String
 
 18. Write a code to switch to new window only if the next window is not the parent window.
 
@@ -520,8 +520,10 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 		System.out.println(countMap);
 	
 26. How you were using Bitbucket? I mean how you were pushing code to bitbucket?
+> 
 
 27. Were not you using merge request or different branches? 
+> 
 
 28. Have you used Jenkins in real life projects ?
 > No though I have done it for my personal projects.
@@ -580,7 +582,7 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 
 > this is often used for utility classes containing helper functions that don't need specific object state.
 
-39. What are the different Access modifiers and how they deffer?
+39. What are the different Access modifiers and how they differ?
 
 > private: Can be accessed within class only
 
@@ -598,6 +600,6 @@ Feature & stepDefinition files location, Tags (if required), type of report as p
 	1.1. you need to create the functionality from scratch. Help team to automate this. If you have any question you may ask.
 	
 	1.2. Can you use isEnabled() here for verifying if the other pages are inactive or not & if the dropdown is inactive or not ?
-	Let's say, there is some fu
+	
 
 > 
