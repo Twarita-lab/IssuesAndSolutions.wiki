@@ -15,4 +15,15 @@ If you don't compile and just save the file as .exe then the above error will oc
 1. Exception in thread "main" java.util.regex.PatternSyntaxException: Unclosed group near index 1
 >As brackets () are used in Regex, if your pattern needs "(" as a character; you need to either put it as "//(" or "[(]". Otherwise, this error comes.
 
+# Data Types
+1. Operation on integers returning -ve result.
+> This might be because the returned result exhaused intergers value limt ((2^32) - 1). 
+
+> Use BigInteger class instead of int. 
+	Initialize Big Integer as BigInteger x = new BigInteger("0");
+	Addition operation: x.add(BigInteger.valueOf("1"));
+	
+> Reeference: https://www.tpointtech.com/java-biginteger
+
+
 
